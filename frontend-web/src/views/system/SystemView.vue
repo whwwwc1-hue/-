@@ -86,7 +86,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="启用状态">
-          <el-switch v-model="userForm.isActive" :active-value="1" :inactive-value="0" active-text="启用" inactive-text="停用" />
+          <el-switch v-model="userForm.isActive" :active-value="true" :inactive-value="false" active-text="启用" inactive-text="停用" />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -114,7 +114,7 @@ const logFilters = reactive({ module: '' })
 const logPagination = reactive({ page: 1, pageSize: 15, total: 0 })
 
 const userDialogVisible = ref(false)
-const userForm = reactive({ id: 0, username: '', role: 'EMPLOYEE', isActive: 1 })
+const userForm = reactive({ id: 0, username: '', role: 'EMPLOYEE', isActive: true })
 
 function roleTag(r: string): 'danger' | 'primary' | 'warning' | 'success' {
   if (r === 'ADMIN') return 'danger'
@@ -156,7 +156,7 @@ function openEditUser(row: any) {
   userForm.id = row.id
   userForm.username = row.username
   userForm.role = row.role
-  userForm.isActive = Number(row.isActive ?? 1)
+  userForm.isActive = row.isActive === true
   userDialogVisible.value = true
 }
 

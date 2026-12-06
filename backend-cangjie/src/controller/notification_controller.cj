@@ -16,7 +16,9 @@ public func handleNotificationList(ctx: HttpContext): Unit {
             var pageSize = getQueryInt(ctx, "pageSize", 10)
             if (page < 1) { page = 1 }
             if (pageSize < 1 || pageSize > 50) { pageSize = 10 }
-            let onlyUnread = getQueryStr(ctx, "onlyUnread", "") == "1"
+            let onlyUnreadRaw = getQueryStr(ctx, "onlyUnread", "").trimAscii().toAsciiLower()
+            // 前端按布尔值传参时会被序列化成 "true"，这里同时兼容 "1" / "true" 两种写法
+            let onlyUnread = onlyUnreadRaw == "1" || onlyUnreadRaw == "true"
 
             let conds = ArrayList<String>()
             conds.add("n.user_id = ${u.userId}")

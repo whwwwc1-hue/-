@@ -5,7 +5,8 @@ export interface UserProfile {
   username: string
   role: 'ADMIN' | 'HR' | 'MANAGER' | 'EMPLOYEE'
   employeeId: number
-  isActive: number
+  /** 后端输出的是 JSON 布尔值（`${r[4] == "1"}`），不是 0/1 数字 */
+  isActive: boolean
   name: string
   empNo: string
   deptId: number
@@ -112,7 +113,8 @@ export const getSystemUsersApi = () => request.get<unknown, any[]>('/system/user
 export const updateSystemUserApi = (id: number, data: any) => request.put<unknown, null>(`/system/users/${id}`, data)
 export const getAuditLogsApi = (params: any) => request.get<unknown, PageResult<any>>('/system/audit-logs', { params })
 
-export const getNotificationsApi = (params?: { page?: number; pageSize?: number; onlyUnread?: number }) =>
+/** onlyUnread 传布尔值，由 axios 序列化成 "true"；后端同时兼容 "1" */
+export const getNotificationsApi = (params?: { page?: number; pageSize?: number; onlyUnread?: boolean }) =>
   request.get<unknown, NotificationPage>('/notifications', { params })
 
 export const markNotificationReadApi = (id: number) =>
